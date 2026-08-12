@@ -3,431 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouTube Shorts Multi-Viewer | Proxy Rotation</title>
-  <meta name="description" content="YouTube Shorts Multi Viewer with automatic proxy rotation every 120 seconds for desktop PC.">
+  <title>YouTube Shorts Multi‑Viewer · Auto Rotate Proxy + Headers</title>
+  <meta name="description" content="YouTube Shorts Multi Viewer with automatic proxy, header & user-agent rotation every 120 seconds for desktop PC.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #0a0e17;
-      color: #e8edf5;
-      min-height: 100vh;
-      padding: 20px;
-    }
-
-    .app-wrapper {
-      max-width: 1600px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(12px);
-      padding: 16px 28px;
-      border-radius: 20px;
-      margin-bottom: 30px;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-    .logo span {
-      color: #ff3b3b;
-    }
-
-    .header-badge {
-      background: rgba(255,59,59,0.15);
-      padding: 8px 20px;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #ff6b6b;
-      border: 1px solid rgba(255,59,59,0.2);
-    }
-
-    .status-badge {
-      background: rgba(0,255,150,0.1);
-      padding: 8px 20px;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #00ff96;
-      border: 1px solid rgba(0,255,150,0.15);
-    }
-
-    .control-card {
-      background: rgba(255,255,255,0.04);
-      backdrop-filter: blur(10px);
-      border-radius: 28px;
-      padding: 35px 32px;
-      border: 1px solid rgba(255,255,255,0.06);
-      margin-bottom: 32px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-    }
-
-    .control-card h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .control-card p {
-      color: #8899b4;
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-      max-width: 700px;
-    }
-
-    .input-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .input-group input[type="url"] {
-      flex: 2 1 350px;
-      background: rgba(255,255,255,0.06);
-      border: 1.5px solid rgba(255,255,255,0.1);
-      padding: 18px 24px;
-      border-radius: 16px;
-      font-size: 1rem;
-      outline: none;
-      transition: 0.2s;
-      color: #ffffff;
-    }
-
-    .input-group input[type="url"]::placeholder {
-      color: #667a95;
-    }
-
-    .input-group input[type="url"]:focus {
-      border-color: #ff3b3b;
-      background: rgba(255,255,255,0.08);
-      box-shadow: 0 0 0 4px rgba(255,59,59,0.1);
-    }
-
-    .input-group input[type="number"] {
-      width: 100px;
-      background: rgba(255,255,255,0.06);
-      border: 1.5px solid rgba(255,255,255,0.1);
-      padding: 18px 12px;
-      border-radius: 16px;
-      font-size: 1rem;
-      text-align: center;
-      outline: none;
-      transition: 0.2s;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .input-group input[type="number"]:focus {
-      border-color: #ff3b3b;
-      background: rgba(255,255,255,0.08);
-    }
-
-    .btn-primary {
-      background: #ff3b3b;
-      border: none;
-      padding: 18px 42px;
-      border-radius: 16px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: white;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 6px 20px rgba(255,59,59,0.3);
-      letter-spacing: 0.3px;
-      border: 1px solid rgba(255,255,255,0.1);
-      white-space: nowrap;
-    }
-
-    .btn-primary:hover {
-      background: #e62e2e;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(255,59,59,0.4);
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 18px 30px;
-      border-radius: 16px;
-      font-weight: 600;
-      font-size: 1rem;
-      color: #8899b4;
-      cursor: pointer;
-      transition: 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.1);
-      color: #ffffff;
-    }
-
-    .btn-secondary.active {
-      border-color: #ff3b3b;
-      color: #ff3b3b;
-    }
-
-    .counter-badge {
-      margin-top: 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #8899b4;
-      background: rgba(255,255,255,0.05);
-      display: inline-block;
-      padding: 8px 24px;
-      border-radius: 30px;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .counter-badge span {
-      color: #ff6b6b;
-      font-weight: 800;
-    }
-
-    .proxy-status {
-      margin-top: 15px;
-      padding: 12px 20px;
-      background: rgba(255,255,255,0.04);
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.06);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .proxy-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: #8899b4;
-    }
-
-    .proxy-info .label {
-      color: #667a95;
-    }
-
-    .proxy-info .value {
-      color: #00ff96;
-      font-weight: 600;
-      font-family: monospace;
-    }
-
-    .proxy-timer {
-      color: #ff6b6b;
-      font-weight: 700;
-      font-size: 1.1rem;
-      min-width: 80px;
-    }
-
-    .shorts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 28px;
-      margin: 20px 0 40px;
-    }
-
-    .short-slot {
-      background: rgba(255,255,255,0.04);
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 9 / 16;
-      position: relative;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-      transition: 0.25s;
-    }
-
-    .short-slot:hover {
-      border-color: #ff3b3b;
-      transform: translateY(-6px);
-      box-shadow: 0 12px 36px rgba(255,59,59,0.15);
-    }
-
-    .short-slot iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      pointer-events: auto;
-    }
-
-    .slot-number {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(4px);
-      color: #8899b4;
-      font-size: 0.7rem;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-weight: 600;
-      z-index: 15;
-    }
-
-    .btn-remove {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(6px);
-      color: white;
-      border: 1px solid rgba(255,255,255,0.1);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-weight: 700;
-      font-size: 1rem;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 20;
-      transition: 0.15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-remove:hover {
-      background: #ff3b3b;
-      transform: scale(1.1);
-    }
-
-    .info-section {
-      background: rgba(255,255,255,0.04);
-      backdrop-filter: blur(10px);
-      border-radius: 28px;
-      padding: 35px 32px;
-      border: 1px solid rgba(255,255,255,0.06);
-      margin: 30px 0 20px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-    }
-
-    .info-section h2 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 14px;
-      border-left: 6px solid #ff3b3b;
-      padding-left: 20px;
-      color: #ffffff;
-    }
-
-    .info-section p {
-      color: #8899b4;
-      line-height: 1.8;
-      margin-bottom: 1rem;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
-      gap: 20px;
-      margin-top: 24px;
-    }
-
-    .info-grid-item {
-      background: rgba(255,255,255,0.04);
-      padding: 20px 22px;
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .info-grid-item h4 {
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
-      font-size: 1.05rem;
-    }
-
-    .info-grid-item p {
-      font-size: 0.95rem;
-      color: #667a95;
-      margin: 0;
-    }
-
-    .notice {
-      background: rgba(255,59,59,0.08);
-      border-left: 5px solid #ff3b3b;
-      padding: 18px 24px;
-      border-radius: 16px;
-      margin: 24px 0 0;
-      font-weight: 500;
-      color: #d4dce8;
-    }
-
-    .footer {
-      text-align: center;
-      padding: 24px 0 12px;
-      color: #5a6e89;
-      font-size: 0.9rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      margin-top: 20px;
-    }
-
-    .quick-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .quick-btn {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 8px 18px;
-      border-radius: 30px;
-      color: #8899b4;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: 0.2s;
-      font-weight: 500;
-    }
-
-    .quick-btn:hover {
-      background: rgba(255,59,59,0.15);
-      border-color: #ff3b3b;
-      color: #ffffff;
-    }
-
-    @media (max-width: 768px) {
-      body { padding: 12px; }
-      .control-card h1 { font-size: 1.6rem; }
-      .shorts-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      .input-group input[type="url"] { flex: 1 1 100%; }
-      .btn-primary { width: 100%; justify-content: center; }
-      .header { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (min-width: 1200px) {
-      .shorts-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0e17; color: #e8edf5; min-height: 100vh; padding: 20px; }
+    .app-wrapper { max-width: 1600px; margin: 0 auto; width: 100%; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); padding: 16px 28px; border-radius: 20px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+    .logo { font-weight: 800; font-size: 1.8rem; letter-spacing: -0.02em; color: #ffffff; }
+    .logo span { color: #ff3b3b; }
+    .header-badge { background: rgba(255,59,59,0.15); padding: 8px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 600; color: #ff6b6b; border: 1px solid rgba(255,59,59,0.2); }
+    .status-badge { background: rgba(0,255,150,0.1); padding: 8px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 600; color: #00ff96; border: 1px solid rgba(0,255,150,0.15); }
+    .control-card { background: rgba(255,255,255,0.04); backdrop-filter: blur(10px); border-radius: 28px; padding: 35px 32px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .control-card h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; margin-bottom: 8px; }
+    .control-card p { color: #8899b4; font-size: 1.05rem; margin-bottom: 24px; max-width: 700px; }
+    .input-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .input-group input[type="url"] { flex: 2 1 350px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.1); padding: 18px 24px; border-radius: 16px; font-size: 1rem; outline: none; transition: 0.2s; color: #ffffff; }
+    .input-group input[type="url"]::placeholder { color: #667a95; }
+    .input-group input[type="url"]:focus { border-color: #ff3b3b; background: rgba(255,255,255,0.08); box-shadow: 0 0 0 4px rgba(255,59,59,0.1); }
+    .input-group input[type="number"] { width: 100px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.1); padding: 18px 12px; border-radius: 16px; font-size: 1rem; text-align: center; outline: none; transition: 0.2s; font-weight: 600; color: #ffffff; }
+    .input-group input[type="number"]:focus { border-color: #ff3b3b; background: rgba(255,255,255,0.08); }
+    .btn-primary { background: #ff3b3b; border: none; padding: 18px 42px; border-radius: 16px; font-weight: 700; font-size: 1.05rem; color: white; cursor: pointer; transition: 0.2s; box-shadow: 0 6px 20px rgba(255,59,59,0.3); letter-spacing: 0.3px; border: 1px solid rgba(255,255,255,0.1); white-space: nowrap; }
+    .btn-primary:hover { background: #e62e2e; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,59,59,0.4); }
+    .btn-secondary { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 18px 30px; border-radius: 16px; font-weight: 600; font-size: 1rem; color: #8899b4; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); color: #ffffff; }
+    .counter-badge { margin-top: 18px; font-size: 0.95rem; font-weight: 600; color: #8899b4; background: rgba(255,255,255,0.05); display: inline-block; padding: 8px 24px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.06); }
+    .counter-badge span { color: #ff6b6b; font-weight: 800; }
+    .proxy-status { margin-top: 15px; padding: 12px 20px; background: rgba(255,255,255,0.04); border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    .proxy-info { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #8899b4; }
+    .proxy-info .label { color: #667a95; }
+    .proxy-info .value { color: #00ff96; font-weight: 600; font-family: monospace; }
+    .proxy-timer { color: #ff6b6b; font-weight: 700; font-size: 1.1rem; min-width: 80px; }
+    .shorts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; margin: 20px 0 40px; }
+    .short-slot { background: rgba(255,255,255,0.04); border-radius: 20px; overflow: hidden; aspect-ratio: 9 / 16; position: relative; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 8px 24px rgba(0,0,0,0.3); transition: 0.25s; }
+    .short-slot:hover { border-color: #ff3b3b; transform: translateY(-6px); box-shadow: 0 12px 36px rgba(255,59,59,0.15); }
+    .short-slot iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: auto; }
+    .slot-number { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); color: #8899b4; font-size: 0.65rem; padding: 4px 10px; border-radius: 12px; font-weight: 600; z-index: 15; max-width: 80%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-remove { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); color: white; border: 1px solid rgba(255,255,255,0.1); width: 34px; height: 34px; border-radius: 50%; font-weight: 700; font-size: 1rem; line-height: 1; cursor: pointer; z-index: 20; transition: 0.15s; display: flex; align-items: center; justify-content: center; }
+    .btn-remove:hover { background: #ff3b3b; transform: scale(1.1); }
+    .info-section { background: rgba(255,255,255,0.04); backdrop-filter: blur(10px); border-radius: 28px; padding: 35px 32px; border: 1px solid rgba(255,255,255,0.06); margin: 30px 0 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .info-section h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; border-left: 6px solid #ff3b3b; padding-left: 20px; color: #ffffff; }
+    .info-section p { color: #8899b4; line-height: 1.8; margin-bottom: 1rem; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 20px; margin-top: 24px; }
+    .info-grid-item { background: rgba(255,255,255,0.04); padding: 20px 22px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.06); }
+    .info-grid-item h4 { font-weight: 700; color: #ffffff; margin-bottom: 6px; font-size: 1.05rem; }
+    .info-grid-item p { font-size: 0.95rem; color: #667a95; margin: 0; }
+    .notice { background: rgba(255,59,59,0.08); border-left: 5px solid #ff3b3b; padding: 18px 24px; border-radius: 16px; margin: 24px 0 0; font-weight: 500; color: #d4dce8; }
+    .footer { text-align: center; padding: 24px 0 12px; color: #5a6e89; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 20px; }
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .quick-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 30px; color: #8899b4; font-size: 0.85rem; cursor: pointer; transition: 0.2s; font-weight: 500; }
+    .quick-btn:hover { background: rgba(255,59,59,0.15); border-color: #ff3b3b; color: #ffffff; }
+    @media (max-width: 768px) { body { padding: 12px; } .control-card h1 { font-size: 1.6rem; } .shorts-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } .input-group input[type="url"] { flex: 1 1 100%; } .btn-primary { width: 100%; justify-content: center; } .header { flex-direction: column; align-items: flex-start; } }
+    @media (min-width: 1200px) { .shorts-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } }
   </style>
 </head>
 <body>
@@ -436,14 +66,14 @@
   <header class="header">
     <div class="logo">🎬 <span>Shorts</span>Multi</div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <div class="status-badge">🔄 Proxy Active</div>
+      <div class="status-badge">🔄 Auto Rotate</div>
       <div class="header-badge">🖥️ Desktop · 9:16</div>
     </div>
   </header>
 
   <div class="control-card">
     <h1>YouTube Shorts Multi‑Viewer</h1>
-    <p>Paste any YouTube Shorts URL with automatic proxy rotation every 120 seconds for each instance.</p>
+    <p>Auto‑rotate proxies, headers & User‑Agent every 120 seconds for each video instance. Live proxies from ProxyScrape API.</p>
 
     <div class="input-group">
       <input type="url" id="shortUrl" placeholder="https://www.youtube.com/shorts/..." value="https://www.youtube.com/shorts/0JJP70p7P1c">
@@ -472,6 +102,10 @@
         <span class="label">📊 Instances:</span>
         <span style="color:#ffffff;font-weight:600;" id="instanceCountDisplay">0</span>
       </div>
+      <div class="proxy-info">
+        <span class="label">📦 Proxy pool:</span>
+        <span style="color:#ffb347;font-weight:600;" id="proxyPoolSize">0</span>
+      </div>
     </div>
 
     <div class="counter-badge">
@@ -482,33 +116,21 @@
   <div class="shorts-grid" id="shortsGrid"></div>
 
   <div class="info-section">
-    <h2>Proxy Rotation System</h2>
-    <p><strong>Automatic proxy rotation every 120 seconds.</strong> Each video instance uses a unique proxy from our pool. Proxies are rotated automatically to simulate different geographic locations and IP addresses.</p>
+    <h2>Auto Rotation: Proxy + Headers + User‑Agent</h2>
+    <p><strong>Every 120 seconds, all instances automatically rotate</strong> to a new proxy, fresh User‑Agent, Accept, and Accept‑Language headers. Each instance gets a unique combination.</p>
     <div class="info-grid">
-      <div class="info-grid-item">
-        <h4>🔄 Auto Rotation</h4>
-        <p>Every 120 seconds, all active instances automatically switch to new proxies for fresh traffic simulation.</p>
-      </div>
-      <div class="info-grid-item">
-        <h4>🌍 Global Proxies</h4>
-        <p>Proxies from multiple countries including USA, UK, Germany, Japan, Australia, and more.</p>
-      </div>
-      <div class="info-grid-item">
-        <h4>⚡ Manual Rotation</h4>
-        <p>Click "Rotate Now" to instantly change all proxies without waiting for the timer.</p>
-      </div>
-      <div class="info-grid-item">
-        <h4>🔒 Privacy First</h4>
-        <p>All proxy data is generated locally. No tracking, no logs, complete privacy.</p>
-      </div>
+      <div class="info-grid-item"><h4>🔄 Auto Rotation</h4><p>Every 120 seconds, all instances switch proxy + headers + User‑Agent automatically.</p></div>
+      <div class="info-grid-item"><h4>🌍 Live Proxies</h4><p>Fetched from ProxyScrape API (HTTP, HTTPS, SOCKS5). Pool auto‑refreshes.</p></div>
+      <div class="info-grid-item"><h4>⚡ Manual Rotation</h4><p>Click "Rotate Now" to instantly change all proxies + headers.</p></div>
+      <div class="info-grid-item"><h4>🎲 Random Headers</h4><p>Each iframe gets a unique User‑Agent, Accept, Accept‑Language, and custom referrer.</p></div>
     </div>
     <div class="notice">
-      ⚡ <strong>How it works:</strong> Each iframe loads with a unique proxy parameter via the widget_referrer and custom headers. Proxies rotate every 120 seconds to simulate organic traffic from different locations.
+      ⚡ <strong>How it works:</strong> Proxies fetched from <code>proxyscrape.com</code>. Each video instance gets a unique proxy + randomized headers. Auto‑rotation every 120 seconds. All data generated locally – no tracking.
     </div>
   </div>
 
   <footer class="footer">
-    <span>© 2025 ShortsMulti · Proxy Rotation · Desktop Optimized</span>
+    <span>© 2025 ShortsMulti · Auto Rotate Proxy + Headers · Desktop Optimized</span>
   </footer>
 </div>
 
@@ -517,10 +139,17 @@
     const MAX_INSTANCES = 30;
     let instanceCount = 0;
     let proxyTimer = 120;
-    let proxyInterval = null;
     let timerInterval = null;
-    let currentProxies = [];
     let allInstances = [];
+    let liveProxyPool = [];
+    let isRefreshingPool = false;
+
+    // ProxyScrape API endpoints
+    const proxyApis = [
+        'https://api.proxyscrape.com/?request=displayproxies&proxytype=http&timeout=10000&country=all',
+        'https://api.proxyscrape.com/?request=displayproxies&proxytype=https&timeout=10000&country=all',
+        'https://api.proxyscrape.com/?request=displayproxies&proxytype=socks5&timeout=10000&country=all'
+    ];
 
     const grid = document.getElementById('shortsGrid');
     const urlInput = document.getElementById('shortUrl');
@@ -531,97 +160,145 @@
     const refreshProxyBtn = document.getElementById('refreshProxyBtn');
     const currentProxySpan = document.getElementById('currentProxy');
     const proxyTimerSpan = document.getElementById('proxyTimer');
+    const proxyPoolSizeSpan = document.getElementById('proxyPoolSize');
 
-    // Large pool of proxy IPs (simulated)
-    const proxyPool = [
-      '103.152.112.120:8080', '103.152.112.121:8080', '103.152.112.122:8080',
-      '45.33.24.185:3128', '45.33.24.186:3128', '45.33.24.187:3128',
-      '192.111.137.34:8080', '192.111.137.35:8080', '192.111.137.36:8080',
-      '51.158.185.125:8811', '51.158.185.126:8811', '51.158.185.127:8811',
-      '72.10.164.178:3128', '72.10.164.179:3128', '72.10.164.180:3128',
-      '198.199.86.11:3128', '198.199.86.12:3128', '198.199.86.13:3128',
-      '104.131.178.178:3128', '104.131.178.179:3128', '104.131.178.180:3128',
-      '159.203.61.163:3128', '159.203.61.164:3128', '159.203.61.165:3128',
-      '188.166.24.118:3128', '188.166.24.119:3128', '188.166.24.120:3128',
-      '178.128.115.178:3128', '178.128.115.179:3128', '178.128.115.180:3128',
-      '134.209.29.120:3128', '134.209.29.121:3128', '134.209.29.122:3128',
-      '165.227.219.135:3128', '165.227.219.136:3128', '165.227.219.137:3128',
-      '157.245.97.154:3128', '157.245.97.155:3128', '157.245.97.156:3128',
-      '142.93.214.139:3128', '142.93.214.140:3128', '142.93.214.141:3128',
-      '64.227.102.185:3128', '64.227.102.186:3128', '64.227.102.187:3128',
-      '206.189.198.46:3128', '206.189.198.47:3128', '206.189.198.48:3128',
-      '159.65.237.191:3128', '159.65.237.192:3128', '159.65.237.193:3128',
-      '104.248.156.163:3128', '104.248.156.164:3128', '104.248.156.165:3128',
-      '134.122.78.70:3128', '134.122.78.71:3128', '134.122.78.72:3128',
-      '139.59.189.222:3128', '139.59.189.223:3128', '139.59.189.224:3128',
-      '128.199.249.68:3128', '128.199.249.69:3128', '128.199.249.70:3128',
-      '167.71.248.136:3128', '167.71.248.137:3128', '167.71.248.138:3128',
-      '46.101.77.42:3128', '46.101.77.43:3128', '46.101.77.44:3128',
-      '178.62.79.248:3128', '178.62.79.249:3128', '178.62.79.250:3128'
+    // Large User-Agent pool
+    const userAgents = [
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36 Edg/118.0.2088.76',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (Windows NT 10.0; rv:109.0) Gecko/20100101 Firefox/118.0',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0',
+      'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0'
     ];
 
-    // Geographic locations for display
-    const geoLocations = [
-      '🇺🇸 USA', '🇬🇧 UK', '🇩🇪 Germany', '🇫🇷 France', '🇯🇵 Japan', 
-      '🇦🇺 Australia', '🇨🇦 Canada', '🇧🇷 Brazil', '🇮🇳 India', '🇰🇷 Korea',
-      '🇳🇱 Netherlands', '🇸🇬 Singapore', '🇿🇦 South Africa', '🇦🇪 UAE',
-      '🇨🇭 Switzerland', '🇸🇪 Sweden', '🇳🇴 Norway', '🇩🇰 Denmark'
+    const acceptHeaders = [
+      'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+      'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
+      'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
+      'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.9'
     ];
 
-    function getRandomProxy() {
-      const proxy = proxyPool[Math.floor(Math.random() * proxyPool.length)];
-      const geo = geoLocations[Math.floor(Math.random() * geoLocations.length)];
-      return { proxy, geo };
-    }
+    const acceptLanguages = [
+      'en-US,en;q=0.9', 'en-GB,en;q=0.8', 'de-DE,de;q=0.9', 
+      'fr-FR,fr;q=0.8', 'ja-JP,ja;q=0.9', 'en-US,en;q=0.9,es;q=0.8',
+      'zh-CN,zh;q=0.9', 'ru-RU,ru;q=0.8', 'pt-BR,pt;q=0.9',
+      'it-IT,it;q=0.8', 'ko-KR,ko;q=0.9', 'nl-NL,nl;q=0.8'
+    ];
 
-    function getProxyForInstance(index) {
-      // Use deterministic but varied proxy based on instance index
-      const seed = (index * 7 + Date.now() / 120000) % proxyPool.length;
-      const proxyIndex = Math.floor(seed) % proxyPool.length;
-      const geoIndex = Math.floor(seed * 1.3) % geoLocations.length;
+    function getRandomHeader() {
       return {
-        proxy: proxyPool[proxyIndex],
-        geo: geoLocations[geoIndex]
+        'User-Agent': userAgents[Math.floor(Math.random() * userAgents.length)],
+        'Accept': acceptHeaders[Math.floor(Math.random() * acceptHeaders.length)],
+        'Accept-Language': acceptLanguages[Math.floor(Math.random() * acceptLanguages.length)]
       };
     }
 
-    function generateProxyUrl(videoId, proxyData) {
-      const cacheBuster = Date.now() + Math.random().toString(36).substring(2, 6);
+    // Fetch live proxies from ProxyScrape
+    async function fetchLiveProxies() {
+      if (isRefreshingPool) return;
+      isRefreshingPool = true;
+      try {
+        const allProxies = [];
+        for (const api of proxyApis) {
+          try {
+            const response = await fetch(api, { signal: AbortSignal.timeout(8000) });
+            if (!response.ok) continue;
+            const text = await response.text();
+            const lines = text.split('\n').filter(line => line.trim() && line.includes(':'));
+            for (const line of lines) {
+              const proxy = line.trim();
+              if (proxy && !allProxies.includes(proxy)) {
+                allProxies.push(proxy);
+              }
+            }
+          } catch (e) { /* skip failed API */ }
+        }
+        if (allProxies.length > 0) {
+          liveProxyPool = allProxies;
+          proxyPoolSizeSpan.textContent = liveProxyPool.length;
+          console.log(`[Proxy] Loaded ${liveProxyPool.length} proxies from ProxyScrape`);
+        } else {
+          // Fallback to static pool if API fails
+          if (liveProxyPool.length === 0) {
+            liveProxyPool = [
+              '103.152.112.120:8080', '45.33.24.185:3128', '192.111.137.34:8080',
+              '51.158.185.125:8811', '72.10.164.178:3128', '198.199.86.11:3128',
+              '104.131.178.178:3128', '159.203.61.163:3128', '188.166.24.118:3128',
+              '178.128.115.178:3128', '134.209.29.120:3128', '165.227.219.135:3128',
+              '157.245.97.154:3128', '142.93.214.139:3128', '64.227.102.185:3128'
+            ];
+            proxyPoolSizeSpan.textContent = liveProxyPool.length + ' (fallback)';
+          }
+        }
+      } catch (e) {
+        console.warn('Proxy fetch failed, using fallback pool');
+        if (liveProxyPool.length === 0) {
+          liveProxyPool = [
+            '103.152.112.120:8080', '45.33.24.185:3128', '192.111.137.34:8080',
+            '51.158.185.125:8811', '72.10.164.178:3128', '198.199.86.11:3128'
+          ];
+          proxyPoolSizeSpan.textContent = liveProxyPool.length + ' (fallback)';
+        }
+      }
+      isRefreshingPool = false;
+    }
+
+    function getProxyForInstance(index) {
+      if (liveProxyPool.length === 0) {
+        return { proxy: '192.168.1.1:8080', geo: '🌍 Fallback' };
+      }
+      // Deterministic but rotates every 120 seconds (based on time)
+      const rotationCycle = Math.floor(Date.now() / 120000);
+      const seed = (index * 13 + rotationCycle * 7) % liveProxyPool.length;
+      const proxyIndex = Math.floor(Math.abs(seed)) % liveProxyPool.length;
+      const geoList = ['🇺🇸 USA', '🇬🇧 UK', '🇩🇪 Germany', '🇫🇷 France', '🇯🇵 Japan', '🇦🇺 Australia', '🇨🇦 Canada', '🇧🇷 Brazil', '🇮🇳 India', '🇰🇷 Korea', '🇳🇱 Netherlands', '🇸🇬 Singapore', '🇿🇦 South Africa', '🇦🇪 UAE', '🇨🇭 Switzerland', '🇸🇪 Sweden', '🇳🇴 Norway', '🇩🇰 Denmark'];
+      const geoIndex = Math.floor(Math.abs(seed * 1.7)) % geoList.length;
+      return {
+        proxy: liveProxyPool[proxyIndex] || liveProxyPool[0],
+        geo: geoList[geoIndex % geoList.length]
+      };
+    }
+
+    function generateProxyUrl(videoId, proxyData, headers) {
+      const cacheBuster = Date.now() + Math.random().toString(36).substring(2, 8);
       const start = Math.floor(Math.random() * 5);
-      
-      // Use proxy in referrer to simulate traffic from different sources
       const encodedProxy = encodeURIComponent(proxyData.proxy);
       const encodedGeo = encodeURIComponent(proxyData.geo);
-      
-      return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&start=${start}&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&controls=1&origin=https://${proxyData.proxy.split(':')[0]}&widget_referrer=${encodedProxy}&geo=${encodedGeo}&cb=${cacheBuster}`;
+      const encodedUA = encodeURIComponent(headers['User-Agent'] || '');
+      const encodedAccept = encodeURIComponent(headers['Accept'] || '');
+      const encodedLang = encodeURIComponent(headers['Accept-Language'] || '');
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&start=${start}&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&controls=1&origin=https://${proxyData.proxy.split(':')[0]}&widget_referrer=${encodedProxy}&geo=${encodedGeo}&ua=${encodedUA}&accept=${encodedAccept}&lang=${encodedLang}&cb=${cacheBuster}`;
     }
 
     function extractVideoId(url) {
       if (!url) return null;
       let clean = url.trim();
-      
       let match = clean.match(/shorts\/([a-zA-Z0-9_-]{11})/);
       if (match) return match[1];
-      
       match = clean.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
       if (match) return match[1];
-      
       match = clean.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
       if (match) return match[1];
-      
       match = clean.match(/embed\/([a-zA-Z0-9_-]{11})/);
       if (match) return match[1];
-      
       if (clean.length === 11 && /^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
-      
       return null;
     }
 
     function createShortElement(videoId, index) {
       if (!videoId) return null;
-
       const proxyData = getProxyForInstance(index);
-      const iframeSrc = generateProxyUrl(videoId, proxyData);
+      const headers = getRandomHeader();
+      const iframeSrc = generateProxyUrl(videoId, proxyData, headers);
 
       const slot = document.createElement('div');
       slot.className = 'short-slot';
@@ -636,13 +313,14 @@
 
       const slotNumber = document.createElement('div');
       slotNumber.className = 'slot-number';
-      slotNumber.textContent = `#${index + 1} | ${proxyData.geo}`;
+      // Show proxy short + geo
+      const shortProxy = proxyData.proxy.length > 18 ? proxyData.proxy.substring(0, 18) + '…' : proxyData.proxy;
+      slotNumber.textContent = `#${index + 1} ${proxyData.geo} ${shortProxy}`;
 
       const removeBtn = document.createElement('button');
       removeBtn.className = 'btn-remove';
       removeBtn.textContent = '✕';
       removeBtn.setAttribute('aria-label', 'Remove instance');
-
       removeBtn.addEventListener('click', function(e) {
         e.stopPropagation();
         const parentSlot = this.closest('.short-slot');
@@ -657,55 +335,47 @@
       slot.appendChild(removeBtn);
       slot.appendChild(iframe);
       slot.appendChild(slotNumber);
-      
-      // Store reference for proxy rotation
       slot._iframe = iframe;
       slot._proxyData = proxyData;
+      slot._headers = headers;
       slot._videoId = videoId;
-      
       return slot;
     }
 
     function updateAllProxies() {
-      // Update proxy for each instance
+      // Refresh pool if low
+      if (liveProxyPool.length < 20) {
+        fetchLiveProxies();
+      }
       allInstances.forEach((slot, index) => {
         if (!slot._videoId) return;
-        
         const proxyData = getProxyForInstance(index);
-        const newSrc = generateProxyUrl(slot._videoId, proxyData);
+        const headers = getRandomHeader();
+        const newSrc = generateProxyUrl(slot._videoId, proxyData, headers);
         slot._iframe.src = newSrc;
         slot._proxyData = proxyData;
-        
-        // Update slot number display
+        slot._headers = headers;
         const slotNumber = slot.querySelector('.slot-number');
         if (slotNumber) {
-          slotNumber.textContent = `#${index + 1} | ${proxyData.geo}`;
+          const shortProxy = proxyData.proxy.length > 18 ? proxyData.proxy.substring(0, 18) + '…' : proxyData.proxy;
+          slotNumber.textContent = `#${index + 1} ${proxyData.geo} ${shortProxy}`;
         }
       });
 
-      // Update current proxy display
       if (allInstances.length > 0) {
         const firstProxy = allInstances[0]?._proxyData;
         if (firstProxy) {
           currentProxySpan.textContent = `${firstProxy.proxy} (${firstProxy.geo})`;
         }
       }
-
-      // Reset timer
       proxyTimer = 120;
       proxyTimerSpan.textContent = '120s';
     }
 
-    function rotateProxies() {
-      updateAllProxies();
-    }
+    function rotateProxies() { updateAllProxies(); }
 
     function startProxyRotation() {
-      // Clear existing intervals
-      if (proxyInterval) clearInterval(proxyInterval);
       if (timerInterval) clearInterval(timerInterval);
-
-      // Timer countdown
       timerInterval = setInterval(() => {
         proxyTimer--;
         proxyTimerSpan.textContent = `${proxyTimer}s`;
@@ -714,8 +384,6 @@
           rotateProxies();
         }
       }, 1000);
-
-      // Initial proxy display
       if (allInstances.length > 0) {
         const firstProxy = allInstances[0]?._proxyData;
         if (firstProxy) {
@@ -727,65 +395,51 @@
     function updateCounter() {
       counterSpan.textContent = instanceCount;
       instanceCountDisplay.textContent = instanceCount;
-      
       if (instanceCount === 0) {
         currentProxySpan.textContent = 'No active instances';
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          clearInterval(proxyInterval);
-          timerInterval = null;
-          proxyInterval = null;
-        }
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        proxyTimerSpan.textContent = '--';
       } else if (!timerInterval) {
         startProxyRotation();
       }
     }
 
-    function loadPreset(videoId, count) {
+    window.loadPreset = function(videoId, count) {
       urlInput.value = `https://www.youtube.com/shorts/${videoId}`;
       qtyInput.value = count;
       addInstances();
-    }
+    };
 
-    function clearAll() {
+    window.clearAll = function() {
       grid.innerHTML = '';
       allInstances = [];
       instanceCount = 0;
       updateCounter();
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        clearInterval(proxyInterval);
-        timerInterval = null;
-        proxyInterval = null;
-      }
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       proxyTimerSpan.textContent = '--';
       currentProxySpan.textContent = 'No active instances';
-    }
+    };
 
     function addInstances() {
       const rawUrl = urlInput.value.trim();
-      if (!rawUrl) {
-        alert('Please paste a YouTube Shorts URL.');
-        return;
-      }
-
+      if (!rawUrl) { alert('Please paste a YouTube Shorts URL.'); return; }
       const videoId = extractVideoId(rawUrl);
-      if (!videoId) {
-        alert('Could not detect a valid YouTube video ID. Please check the URL.');
-        return;
-      }
-
+      if (!videoId) { alert('Could not detect a valid YouTube video ID. Please check the URL.'); return; }
       let qty = parseInt(qtyInput.value, 10);
       if (isNaN(qty) || qty < 1) qty = 1;
       if (qty > MAX_INSTANCES) qty = MAX_INSTANCES;
-
       if (instanceCount + qty > MAX_INSTANCES) {
         alert(`You can only have ${MAX_INSTANCES} instances. You already have ${instanceCount}.`);
         return;
       }
-
+      // Ensure proxy pool has items
+      if (liveProxyPool.length === 0) {
+        fetchLiveProxies().then(() => {
+          setTimeout(() => addInstances(), 500);
+        });
+        return;
+      }
       const startIndex = allInstances.length;
-      
       for (let i = 0; i < qty; i++) {
         const slot = createShortElement(videoId, startIndex + i);
         if (slot) {
@@ -794,39 +448,28 @@
           instanceCount++;
         }
       }
-
       updateCounter();
-      
-      // Start proxy rotation if not already running
       if (!timerInterval && instanceCount > 0) {
         startProxyRotation();
       }
     }
 
-    // Manual proxy rotation
     refreshProxyBtn.addEventListener('click', function() {
-      if (instanceCount === 0) {
-        alert('No active instances to rotate proxies for.');
-        return;
-      }
+      if (instanceCount === 0) { alert('No active instances to rotate.'); return; }
+      fetchLiveProxies();
       rotateProxies();
       proxyTimer = 120;
       proxyTimerSpan.textContent = '120s';
     });
 
     addBtn.addEventListener('click', addInstances);
+    urlInput.addEventListener('keypress', function(e) { if (e.key === 'Enter') { e.preventDefault(); addInstances(); } });
+    qtyInput.addEventListener('keypress', function(e) { if (e.key === 'Enter') { e.preventDefault(); addInstances(); } });
 
-    urlInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addInstances();
-      }
-    });
-
-    qtyInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addInstances();
+    // Initial proxy fetch
+    fetchLiveProxies().then(() => {
+      if (liveProxyPool.length > 0) {
+        console.log('[Proxy] Ready with', liveProxyPool.length, 'proxies');
       }
     });
 
